@@ -35,6 +35,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   for the ACK, the final electrical grace, and completed payload cutoff.
 
 ### Fixed
+- Depth now comes only from `GLOBAL_POSITION_INT.relative_alt`. On ArduSub,
+  `VFR_HUD.alt` is absolute altitude and was clamping the live depth to zero
+  for most of a dive.
 - PRE_DIVE mast LEDs no longer stay spinning green after the companion dies.
   `MissionData_isArmed()` now requires a HEARTBEAT in the last 5 s, so a
   latched armed bit cannot keep `READY` up when the Pi is gone.

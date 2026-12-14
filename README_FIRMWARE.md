@@ -201,7 +201,7 @@ During MISSION state, the AGT monitors these conditions:
 |---------|-----------|--------|
 | Low Voltage | < 11.0V | Autopilot via MAVLink (SYS_STATUS/BATTERY_STATUS) |
 | Leak | Detected | MAVLink or `set_leak` command |
-| Max Depth | > 200m | MAVLink (SCALED_PRESSURE/VFR_HUD) |
+| Max Depth | > 200m | MAVLink (GLOBAL_POSITION_INT.relative_alt) |
 | No Heartbeat | > 30s without | MAVLink HEARTBEAT |
 
 When triggered while diving, the AGT records the source and enters `RECOVERY`
@@ -225,7 +225,7 @@ GPS (I2C) ──┬──► MAVLink (Navigator USB, 57600 baud)
             ├──► Meshtastic NMEA (SoftwareSerial, 9600 baud, J10)
             └──► Iridium (Satellite, with mission stats)
 
-MAVLink IN ──┬──► Depth (SCALED_PRESSURE / VFR_HUD)
+MAVLink IN ──┬──► Depth (GLOBAL_POSITION_INT.relative_alt)
              ├──► Battery voltage (SYS_STATUS / BATTERY_STATUS)
              ├──► Minimum dive temperature (MIN_TEMP)
              ├──► Heartbeat monitoring
@@ -278,8 +278,7 @@ The AGT receives and processes:
 
 - **HEARTBEAT** - Updates heartbeat watchdog
 - **SYS_STATUS** - Battery voltage from autopilot
-- **SCALED_PRESSURE** - Depth calculation (pressure-based)
-- **VFR_HUD** - Depth from altitude (negative = underwater)
+- **GLOBAL_POSITION_INT** - Depth from `relative_alt` (mm relative to home; negative = underwater)
 - **BATTERY_STATUS** - Battery voltage from autopilot
 
 ## Troubleshooting

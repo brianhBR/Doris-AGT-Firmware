@@ -29,7 +29,9 @@ static_assert(sizeof(MAVLINK_NAME_AGT_CAPABILITY) - 1 <= 10,
 static_assert(AGT_CAPABILITIES <= 0x00FFFFFFUL,
               "AGT_CAP bitmask is not exactly representable as float");
 
-// Depth comes from the autopilot EKF (VFR_HUD.alt and GLOBAL_POSITION_INT.relative_alt).
+// Depth is GLOBAL_POSITION_INT.relative_alt (mm, negative underwater).
+// VFR_HUD.alt is AMSL on ArduSub — the same value as GLOBAL_POSITION_INT.alt —
+// so it stays positive through a dive and would clamp the live depth to zero.
 // No raw pressure conversion needed — ArduSub's EKF handles surface calibration.
 
 void MAVLinkInterface_init() {
@@ -420,18 +422,6 @@ void MAVLinkInterface_handleMessage(void* msgPtr) {
             MissionData_update_sensor_health(
                 sys.onboard_control_sensors_enabled,
                 sys.onboard_control_sensors_health);
-            break;
-        }
-
-        case MAVLINK_MSG_ID_VFR_HUD: {
-            if (msg->sysid != AUTOPILOT_SYSTEM_ID ||
-                msg->compid != AUTOPILOT_COMPONENT_ID) {
-                break;
-            }
-            mavlink_vfr_hud_t vfr;
-            mavlink_msg_vfr_hud_decode(msg, &vfr);
-            // ArduSub EKF altitude: negative = below surface
-            MissionData_update_depth(-vfr.alt);
             break;
         }
 

@@ -346,8 +346,7 @@ initializes ON.
 
 - **HEARTBEAT** - Updates heartbeat watchdog for failsafe
 - **SYS_STATUS** - Battery voltage from autopilot
-- **SCALED_PRESSURE** - Depth calculation (pressure-based)
-- **VFR_HUD** - Depth from altitude (negative = underwater)
+- **GLOBAL_POSITION_INT** - Depth from `relative_alt` (mm relative to home; negative = underwater)
 - **BATTERY_STATUS** - Battery voltage from autopilot
 - **NAMED_VALUE_FLOAT** - source-validated `STATE`, `PREARM`, `RELAY`, and `PWR_ACK`
 

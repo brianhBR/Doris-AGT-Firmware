@@ -66,7 +66,7 @@ PRE_MISSION → SELF_TEST → MISSION → RECOVERY
 - MAVLink data flowing to/from Navigator
 
 **Transition to MISSION:**
-- Automatic when MAVLink reports depth > 2m (from SCALED_PRESSURE or VFR_HUD)
+- Automatic when MAVLink reports depth > 2m (from GLOBAL_POSITION_INT.relative_alt)
 - This confirms the system is actually submerged
 
 ---
